@@ -24,19 +24,6 @@ State is stored in `~/Library/Application Support/KeepAwake/state.json`.
 
 Layout: `Sources/KeepAwakeCore` (pure logic, tested), `Sources/KeepAwake` (AppKit, IOKit, folder watcher).
 
-## Icon
-
-`Resources/AppIcon.icns` is drawn by `scripts/make-icon.swift` (a white cup and saucer on an amber/brown tile); `build-app.sh` copies it into the app and sets `CFBundleIconFile`. To redraw it:
-
-```sh
-swiftc scripts/make-icon.swift -o /tmp/make-icon && /tmp/make-icon /tmp/icon.png
-mkdir -p /tmp/AppIcon.iconset && for s in 16 32 128 256 512; do
-  sips -z $s $s /tmp/icon.png --out /tmp/AppIcon.iconset/icon_${s}x${s}.png
-  sips -z $((s*2)) $((s*2)) /tmp/icon.png --out /tmp/AppIcon.iconset/icon_${s}x${s}@2x.png
-done
-iconutil -c icns /tmp/AppIcon.iconset -o Resources/AppIcon.icns
-```
-
 ## DMG
 
 `./make-dmg.sh` runs `build-app.sh`, then packs `Keep Awake.app`, an Applications link and `Read me first.txt` (install steps incl. the `xattr` quarantine command, menu, needs, limits) into `dist/Keep-Awake.dmg` (UDZO) and runs `hdiutil verify`. `dist/` is git-ignored.
